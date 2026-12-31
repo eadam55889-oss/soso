@@ -1,0 +1,1875 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ملخص 2026 — سلمى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07060f;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent-1: #ec4899;
+      --accent-2: #8b5cf6;
+      --accent-3: #10b981;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --burgundy: #5b1025;
+      --burgundy-dark: #380716;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: #07060f;
+      color: #f8fafc;
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    /* Animated glowing background (non-blocking) */
+    .bg-scene {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.18), transparent 50%),
+        linear-gradient(180deg, #07060f 0%, #110c1f 50%, #090814 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      -webkit-filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 280px; height: 280px;
+      background: #8b5cf6;
+      top: -60px; right: -50px;
+    }
+    .orb-2 {
+      width: 260px; height: 260px;
+      background: #ec4899;
+      bottom: 8%; left: -70px;
+      animation-duration: 17s;
+    }
+    .orb-3 {
+      width: 220px; height: 220px;
+      background: #10b981;
+      top: 45%; right: 20%;
+      opacity: 0.22;
+      animation-duration: 20s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -32px) scale(1.12); }
+    }
+
+    /* Confetti Canvas (non-blocking) */
+    #confettiCanvas {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Main app wrapper */
+    .app {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      position: relative;
+      z-index: 5;
+      animation: fadeSlideIn 0.45s ease both;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared glass card */
+    .glass {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      z-index: 10;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ffffff;
+      padding: 15px 28px;
+      border-radius: 16px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 34px rgba(139, 92, 246, 0.45); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1a1004;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32);
+    }
+
+    /* ========= Screen 1: Start ========= */
+    #screenStart {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 82vh;
+    }
+
+    .year-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ffffff 15%, #fbcfe8 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin: 8px 0 28px;
+    }
+
+    .start-btn-wrap {
+      margin-top: 10px;
+      position: relative;
+      z-index: 10;
+    }
+    .start-btn-wrap .btn-primary {
+      font-size: 1.25rem;
+      padding: 17px 54px;
+      border-radius: 999px;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.45), 0 12px 30px rgba(139, 92, 246, 0.35); }
+      50% { box-shadow: 0 0 0 14px rgba(236, 72, 153, 0), 0 16px 38px rgba(139, 92, 246, 0.5); }
+    }
+
+    /* ========= Screen 2: Intro + Cards + 4 Rectangles Hub ========= */
+    .hub-header {
+      text-align: center;
+      padding-top: 6px;
+    }
+    .hub-header span {
+      font-size: 0.85rem;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .hub-header h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .typewriter-box {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 2;
+      color: #f8fafc;
+      min-height: 118px;
+      position: relative;
+      border-right: 4px solid #ec4899;
+      padding-right: 16px;
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: #fde68a;
+      margin-right: 3px;
+      vertical-align: -3px;
+      animation: blink 0.8s steps(2, start) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
+    .reveal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .stat-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stat-card {
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease;
+    }
+    .stat-card:active { transform: scale(0.98); }
+
+    .stat-c1 { background: linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(59, 130, 246, 0.2)); }
+    .stat-c2 { background: linear-gradient(135deg, rgba(236, 72, 153, 0.34), rgba(244, 63, 94, 0.2)); }
+    .stat-c3 { background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(20, 184, 166, 0.18)); }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .stat-label {
+      font-size: 0.88rem;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .stat-value {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+
+    /* 4 Rectangles section */
+    .rects-title {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #f9a8d4;
+    }
+
+    .rects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rect-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      text-align: right;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+    .rect-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(236, 72, 153, 0.45);
+      transform: translateY(-2px);
+    }
+    .rect-btn:active { transform: scale(0.98); }
+
+    .rect-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .rect-text {
+      flex: 1;
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .rect-arrow {
+      font-size: 1.2rem;
+      color: #fde68a;
+      flex-shrink: 0;
+    }
+
+    /* ========= Detail Screens (Rectangles 1-4) ========= */
+    .detail-heading {
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-align: center;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .detail-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .detail-note {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.18), rgba(139, 92, 246, 0.18));
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .skeleton-box {
+      background: linear-gradient(180deg, #1b1929 0%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 18px 12px 22px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .skeleton-box svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .skeleton-caption {
+      margin-top: 14px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fde68a;
+    }
+
+    /* ========= Modal (Happy Message before Rect 3) ========= */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: rgba(5, 4, 12, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeSlideIn 0.25s ease both;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #171329;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .modal-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .modal-actions .btn { flex: 1; }
+
+    /* Textareas */
+    .msg-input {
+      width: 100%;
+      min-height: 150px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      padding: 16px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.75;
+    }
+    .msg-input:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    .status-msg {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .status-msg.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    /* ========= Screen: Vintage Wax-Sealed Envelope ========= */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding-top: 10px;
+    }
+
+    .env-hint {
+      text-align: center;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 1.08rem;
+      animation: pulseText 2s ease-in-out infinite;
+    }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 310px;
+      max-width: 88vw;
+      height: 210px;
+      margin: 10px auto;
+      cursor: pointer;
+      touch-action: manipulation;
+      perspective: 1000px;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .envelope-btn:hover { transform: translateY(-4px); }
+
+    .env-body {
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #5b1025, #380716);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    .env-body::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background:
+        linear-gradient(to top right, transparent 49.5%, rgba(245, 158, 11, 0.22) 50%, transparent 50.5%),
+        linear-gradient(to top left, transparent 49.5%, rgba(245, 158, 11, 0.22) 50%, transparent 50.5%);
+      pointer-events: none;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #741530, #4d0b1e);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-top: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f59e0b, #b45309 65%, #78350f 100%);
+      border: 2px solid #fde68a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff7ed;
+      z-index: 5;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .envelope-btn.opened .wax-seal {
+      transform: translate(-50%, -50%) scale(1.45) rotate(18deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .envelope-btn.opened .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-btn.collapsed { display: none; }
+
+    .parchment {
+      display: none;
+      width: 100%;
+      background: linear-gradient(180deg, #fdf6e3 0%, #f6e7c5 100%);
+      color: #2c1a11;
+      border: 2px solid #c9a25b;
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(139, 94, 42, 0.14);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 2;
+      white-space: pre-line;
+      text-align: right;
+      position: relative;
+    }
+    .parchment.show {
+      display: block;
+      animation: unrollLetter 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes unrollLetter {
+      0% { opacity: 0; transform: translateY(40px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .parchment-sign {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(120, 74, 24, 0.45);
+      text-align: center;
+      font-weight: 900;
+      color: #6b152d;
+      direction: ltr;
+      font-size: 1.08rem;
+      word-break: break-word;
+    }
+
+    /* ========= Screen: Memories Gallery ========= */
+    .memories-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      text-align: center;
+      color: #fde68a;
+      background: linear-gradient(135deg, #fde68a, #f9a8d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .video-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .video-card video {
+      width: 100%;
+      display: block;
+      max-height: 440px;
+      background: #000000;
+    }
+    .video-fallback {
+      display: none;
+      padding: 36px 18px;
+      text-align: center;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .photo-tile {
+      position: relative;
+      aspect-ratio: 1 / 1.15;
+      min-height: 150px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .photo-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(249, 168, 212, 0.55);
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px;
+      text-align: center;
+    }
+    .photo-placeholder span { font-size: 1.6rem; }
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.58);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: rgba(4, 3, 10, 0.94);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      gap: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .lb-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .lb-stage {
+      width: 100%;
+      max-width: 560px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
+    .lb-controls {
+      display: flex;
+      gap: 14px;
+    }
+    .lb-controls .btn {
+      padding: 10px 22px;
+      font-size: 0.95rem;
+    }
+
+    /* ========= Screen: Final Happy Message ========= */
+    .final-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.6;
+      color: #fbcfe8;
+    }
+
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-scene">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Hidden auto-unlocking background song -->
+  <audio id="bgSong" src="song.mp3" loop preload="auto"></audio>
+
+  <main class="app">
+
+    <!-- 1. Start Screen -->
+    <section id="screenStart" class="screen active">
+      <div>
+        <div class="year-badge">SALMA WRAPPED 2026 ✨</div>
+        <h1 class="hero-title">ملخص سنة 2026</h1>
+        <p class="hero-sub">رحلة صغيرة ليكي إنتي وبس يا سلمى</p>
+        <div class="start-btn-wrap">
+          <button id="btnStart" class="btn btn-primary" type="button" onclick="window.startApp && window.startApp()">ابدأ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Intro + Cards + 4 Rectangles Hub -->
+    <section id="screenHub" class="screen">
+      <div class="hub-header">
+        <span>ملخص 2026</span>
+        <h2>قبل ما نبدأ سنة جديدة</h2>
+      </div>
+
+      <div class="glass">
+        <div id="typewriterText" class="typewriter-box"></div>
+      </div>
+
+      <div id="hubReveal" class="reveal-section">
+        <div class="stat-cards">
+          <div class="stat-card stat-c1">
+            <div class="stat-icon">✨</div>
+            <div>
+              <div class="stat-label">خروجاتنا</div>
+              <div class="stat-value">بطلت اعد من زمان</div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-c2">
+            <div class="stat-icon">😂</div>
+            <div>
+              <div class="stat-label">الشتايم</div>
+              <div class="stat-value">بسم الله ماشاء الله لسانك متبري منك</div>
+            </div>
+          </div>
+
+          <div class="stat-card stat-c3">
+            <div class="stat-icon">🌙</div>
+            <div>
+              <div class="stat-label">أكتر كلمة في 2026</div>
+              <div class="stat-value">انا داخلة انام</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rects-title">دوسي عشان تعرفي.....</div>
+
+        <div class="rects-grid">
+          <button class="rect-btn" type="button" onclick="window.goToScreen('screenRect1')">
+            <span class="rect-num">1</span>
+            <span class="rect-text">اي الحاجات الي ضايقتني منك في السنه</span>
+            <span class="rect-arrow">←</span>
+          </button>
+
+          <button class="rect-btn" type="button" onclick="window.goToScreen('screenRect2')">
+            <span class="rect-num">2</span>
+            <span class="rect-text">اكتر حاجات بحبها فيكي</span>
+            <span class="rect-arrow">←</span>
+          </button>
+
+          <button class="rect-btn" type="button" id="btnRect3Trigger" onclick="window.openMidModal()">
+            <span class="rect-num">3</span>
+            <span class="rect-text">حاجات بتمني تحصل السنه الجايه</span>
+            <span class="rect-arrow">←</span>
+          </button>
+
+          <button class="rect-btn" type="button" onclick="window.goToScreen('screenRect4')">
+            <span class="rect-num">4</span>
+            <span class="rect-text">شايفنا انا وانتي فين بعد 5 سنين</span>
+            <span class="rect-arrow">←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rectangle 1 -->
+    <section id="screenRect1" class="screen">
+      <div class="glass">
+        <h2 class="detail-heading">اي الحاجات الي ضايقتني منك في السنه</h2>
+        <div class="detail-list">
+          <div class="detail-note">طبعا انتي انسانه برئييه بس انا الي بتبلي عليكي</div>
+          <div class="detail-item">اولا موقف الجراب الي حوالت اديهولك علي الترام وده اكبرهم حرفيا 😂</div>
+          <div class="detail-item">تاني حاجه انك بضان درجه اولي ياحب</div>
+          <div class="detail-item">ثالثا مش لاقي اسباب للاسف بس موضوع الشتايم قدام الناس وده اتكلمنا فيه فخلاص</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="window.goToScreen('screenHub')">→ رجوع</button>
+    </section>
+
+    <!-- Rectangle 2 -->
+    <section id="screenRect2" class="screen">
+      <div class="glass">
+        <h2 class="detail-heading">اكتر حاجات بحبها فيكي</h2>
+        <div class="detail-list">
+          <div class="detail-note">كلك حرفيا حلوة بس ده شكلااااااا بسسسس حرفيا جيبالي حسد علي الفاضي</div>
+          <div class="detail-item">واه انا بعترف بلحسد</div>
+          <div class="detail-item">بس فيكي صفات حلوة طيبتك</div>
+          <div class="detail-item">لما اقع بتساعديني وبتسنديني</div>
+          <div class="detail-item">بنت اصول</div>
+          <div class="detail-item">كتومه مش كل كتمانك عاجبني بس فيه حاجات حلوة</div>
+          <div class="detail-item">انك محترمه اوي وواثق فيكي</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="window.goToScreen('screenHub')">→ رجوع</button>
+    </section>
+
+    <!-- Rectangle 3 Optional Happy Message Page -->
+    <section id="screenMidHappy" class="screen">
+      <div class="glass stack-gap">
+        <h2 class="detail-heading">اكتبيلي الهابي ماسج بتاعتك هنا 💌</h2>
+        <textarea id="midHappyInput" class="msg-input" placeholder="اكتبي اللي نفسك فيه..."></textarea>
+        <div id="midHappyStatus" class="status-msg"></div>
+        <button id="btnSendMidHappy" class="btn btn-primary" type="button" onclick="window.sendMidHappy()">ابعتي وكملي ←</button>
+        <button id="btnSkipMidHappy" class="btn btn-ghost" type="button" onclick="window.goToScreen('screenRect3')">تخطي دلوقتي</button>
+      </div>
+    </section>
+
+    <!-- Rectangle 3 -->
+    <section id="screenRect3" class="screen">
+      <div class="glass">
+        <h2 class="detail-heading">حاجات بتمني تحصل السنه الجايه</h2>
+        <div class="detail-list">
+          <div class="detail-item">يكون بينا حاجه رسمي</div>
+          <div class="detail-item">ربنا يحنن قلبك عليا شويه</div>
+          <div class="detail-item">نفهم بعض اكتر</div>
+          <div class="detail-item">نفضل سوا</div>
+          <div class="detail-item">نقدر نسافر سوا</div>
+          <div class="detail-item">اقتلك</div>
+          <div class="detail-item">ربنا يوفقنا ونخش كليه كويسه نحلم بيها</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="window.goToScreen('screenHub')">→ رجوع</button>
+    </section>
+
+    <!-- Rectangle 4 (R.I.P + 2 Skeletons raising middle fingers, NO back button) -->
+    <section id="screenRect4" class="screen">
+      <div class="glass">
+        <h2 class="detail-heading">شايفنا انا وانتي فين بعد 5 سنين</h2>
+        <div class="skeleton-box">
+          <svg viewBox="0 0 420 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="قبرين وهيكلين عظميين">
+            <defs>
+              <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9ca3af"/>
+                <stop offset="100%" stop-color="#4b5563"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Ground -->
+            <ellipse cx="210" cy="248" rx="190" ry="18" fill="#1f2937"/>
+            <path d="M25 245 Q210 232 395 245" stroke="#374151" stroke-width="3" fill="none"/>
+
+            <!-- Left Tombstone -->
+            <path d="M48 242 L48 102 C48 56 146 56 146 102 L146 242 Z" fill="url(#stoneGrad)" stroke="#111827" stroke-width="3"/>
+            <path d="M62 242 L62 104 C62 72 132 72 132 104" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <line x1="97" y1="74" x2="97" y2="92" stroke="#e5e7eb" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="89" y1="81" x2="105" y2="81" stroke="#e5e7eb" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="97" y="122" text-anchor="middle" fill="#111827" font-family="Arial Black, sans-serif" font-size="25" font-weight="900" letter-spacing="1.5">R.I.P</text>
+            <path d="M122 140 L114 156 L120 168" stroke="#1f2937" stroke-width="2" fill="none"/>
+
+            <!-- Right Tombstone -->
+            <path d="M274 242 L274 102 C274 56 372 56 372 102 L372 242 Z" fill="url(#stoneGrad)" stroke="#111827" stroke-width="3"/>
+            <path d="M288 242 L288 104 C288 72 358 72 358 104" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <line x1="323" y1="74" x2="323" y2="92" stroke="#e5e7eb" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="315" y1="81" x2="331" y2="81" stroke="#e5e7eb" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="323" y="122" text-anchor="middle" fill="#111827" font-family="Arial Black, sans-serif" font-size="25" font-weight="900" letter-spacing="1.5">R.I.P</text>
+            <path d="M294 146 L304 160 L297 174" stroke="#1f2937" stroke-width="2" fill="none"/>
+
+            <!-- LEFT SKELETON -->
+            <g id="skelLeft">
+              <line x1="112" y1="204" x2="105" y2="244" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+              <line x1="128" y1="204" x2="134" y2="244" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+              <line x1="105" y1="244" x2="117" y2="244" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+              <line x1="134" y1="244" x2="146" y2="244" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="120" cy="202" rx="18" ry="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="120" y1="150" x2="120" y2="198" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+              <rect x="104" y="160" width="32" height="7" rx="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <rect x="105" y="171" width="30" height="7" rx="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <rect x="107" y="182" width="26" height="6.5" rx="3.2" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <polyline points="104,162 90,180 105,198" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="135,162 158,176 178,158" fill="none" stroke="#0f172a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="135,162 158,176 178,158" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Raised Middle Finger Hand -->
+              <g transform="translate(178, 152)">
+                <rect x="-5" y="-44" width="10" height="34" rx="5" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/>
+                <line x1="-3.5" y1="-28" x2="3.5" y2="-28" stroke="#94a3b8" stroke-width="1.6"/>
+                <line x1="-3.5" y1="-19" x2="3.5" y2="-19" stroke="#94a3b8" stroke-width="1.6"/>
+                <rect x="-14" y="-14" width="28" height="20" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/>
+                <rect x="-14" y="-17" width="8.5" height="12" rx="4" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="5" y="-17" width="7" height="12" rx="3.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="10.5" y="-15" width="6.5" height="11" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="-16" y="-8" width="13" height="7" rx="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2" transform="rotate(-12 -10 -5)"/>
+              </g>
+              <circle cx="120" cy="134" r="20" fill="#f8fafc" stroke="#0f172a" stroke-width="2.8"/>
+              <rect x="110" y="146" width="20" height="11" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="115" y1="147" x2="115" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="120" y1="147" x2="120" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="125" y1="147" x2="125" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+              <ellipse cx="114" cy="133" rx="4.5" ry="5" fill="#0f172a"/>
+              <ellipse cx="128" cy="133" rx="4.5" ry="5" fill="#0f172a"/>
+              <line x1="108" y1="126" x2="119" y2="129" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="133" y1="126" x2="123" y2="129" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon points="121,138 118.5,143 123.5,143" fill="#0f172a"/>
+            </g>
+
+            <!-- RIGHT SKELETON -->
+            <g id="skelRight">
+              <line x1="292" y1="204" x2="286" y2="244" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+              <line x1="308" y1="204" x2="315" y2="244" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+              <line x1="286" y1="244" x2="274" y2="244" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+              <line x1="315" y1="244" x2="303" y2="244" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="300" cy="202" rx="18" ry="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="300" y1="150" x2="300" y2="198" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+              <rect x="284" y="160" width="32" height="7" rx="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <rect x="285" y="171" width="30" height="7" rx="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <rect x="287" y="182" width="26" height="6.5" rx="3.2" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <polyline points="316,162 330,180 315,198" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="285,162 262,176 242,158" fill="none" stroke="#0f172a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="285,162 262,176 242,158" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Raised Middle Finger Hand -->
+              <g transform="translate(242, 152) scale(-1, 1)">
+                <rect x="-5" y="-44" width="10" height="34" rx="5" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/>
+                <line x1="-3.5" y1="-28" x2="3.5" y2="-28" stroke="#94a3b8" stroke-width="1.6"/>
+                <line x1="-3.5" y1="-19" x2="3.5" y2="-19" stroke="#94a3b8" stroke-width="1.6"/>
+                <rect x="-14" y="-14" width="28" height="20" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2.6"/>
+                <rect x="-14" y="-17" width="8.5" height="12" rx="4" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="5" y="-17" width="7" height="12" rx="3.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="10.5" y="-15" width="6.5" height="11" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="-16" y="-8" width="13" height="7" rx="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2" transform="rotate(-12 -10 -5)"/>
+              </g>
+              <circle cx="300" cy="134" r="20" fill="#f8fafc" stroke="#0f172a" stroke-width="2.8"/>
+              <rect x="290" y="146" width="20" height="11" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="295" y1="147" x2="295" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="300" y1="147" x2="300" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="305" y1="147" x2="305" y2="156" stroke="#0f172a" stroke-width="1.8"/>
+              <ellipse cx="292" cy="133" rx="4.5" ry="5" fill="#0f172a"/>
+              <ellipse cx="306" cy="133" rx="4.5" ry="5" fill="#0f172a"/>
+              <line x1="287" y1="126" x2="297" y2="129" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="312" y1="126" x2="301" y2="129" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon points="299,138 296.5,143 301.5,143" fill="#0f172a"/>
+            </g>
+
+            <!-- Comic sparks -->
+            <line x1="210" y1="92" x2="210" y2="104" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="198" y1="98" x2="204" y2="107" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="222" y1="98" x2="216" y2="107" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="skeleton-caption">حرفيا😂😂😂</div>
+        </div>
+      </div>
+      <button id="btnToEnvelope" class="btn btn-primary" type="button" onclick="window.goToScreen('screenEnvelope')">كمل ←</button>
+    </section>
+
+    <!-- Vintage Wax-Sealed Envelope -->
+    <section id="screenEnvelope" class="screen">
+      <div class="envelope-stage">
+        <div id="envHint" class="env-hint">دوسي على الختم عشان تفتحي الرسالة ✉️</div>
+
+        <div id="envelopeBtn" class="envelope-btn" role="button" tabindex="0" aria-label="فتح الظرف" onclick="window.openEnvelope()">
+          <div class="env-body"></div>
+          <div class="env-flap"></div>
+          <div class="wax-seal">س</div>
+        </div>
+
+        <div id="parchmentLetter" class="parchment">سوسو كملنا سنه جديده سوا مع بعض 
+عدينا بحاجات متعبه حرفيا وتهد الحيل بس كملنا ووقفنا جنب بعض وبنحاول دايما ننجح ونكون سوا عدينا بزكريات كتير وعملنا زكريات اكتر السينما والبحر والسوشي اكتر زكري نفسي انساها وغيره حاجات حلوة ووحشه وخسرنا مريم يعتبر وانا بايدي ارجعنا كلنا لبعض تاني بس مش هعمل كده مش عاوز اعرف ولا مريم ولا رحمه تاني كلهم خواتي وصحابي وعلي عيني اي حاجه يطلبوها اعملهالهم بس زي متقولي مينفعش اكلمك واكون بكلم صحابك واهزر معاهم برضو حابب اكتفي بيكي انتي عالمي صحابي وخواتي وعيلتي وكل حاجة مش عاوزهم بجد عاوزك انتي وبس يكون لينا عالم خاص بينا مشاكلنا نجاحنا فشلنا يكون اخره الشات او بينا مش لازم نعرف حد بينا او الي بينا مش عشان الحسد بس بس عشان محدش ليه دعوة عارف مش انتي الي بتعملي كده بس تمام عموما داخلين سنه جديده وفشل جديد ونجاح جديد ومشاكل جديده وقرب جديد بس انشاء الله هنكون سوا وهعيد عليكي السنه الجايه برضو
+وربنا يحنن قلبك عليا وتديني فرصه في يوم من الايام تانيه ولو مدتنتيش انا عندي استعاداد احاول تالت ورابع. وعاشر عشانك عشان انتي تستاهلي يا اميرتي وهتفضلي تستاهلي في عيني دايما مابين كل البنات انتي احلاهم واجملهم حتي لو فضلتي طول عمرك مش بتقولي كلام حلو او مش بتهتمي فانا عاجبني عيوبك كلها وقابل بيها وبحبها وهحاول علي قد ماقدر انجح واكبر عشانك وعشان مخلكيش يوم تبصي لحاجه ويكون نفسك فيها لانك اميرتي الصغيره
+          <div class="parchment-sign">Happy New Year, sosooooooooooo♥♥✨💕♥♥💕✨</div>
+        </div>
+
+        <button id="btnToMemories" class="btn btn-gold" type="button" style="display:none; width:100%;" onclick="window.goToScreen('screenMemories')">ذكريات السنة ←</button>
+      </div>
+    </section>
+
+    <!-- Memories Gallery (Video + 20 Photos) -->
+    <section id="screenMemories" class="screen">
+      <h2 class="memories-title">ذكريات السنة</h2>
+
+      <div class="video-card">
+        <video id="memVideo" src="video.mp4" controls playsinline preload="metadata"></video>
+        <div id="videoFallback" class="video-fallback">🎥 حط ملف الفيديو باسم <code>video.mp4</code> في نفس الفولدر</div>
+      </div>
+
+      <div id="photosGrid" class="photos-grid"></div>
+
+      <button id="btnToFinal" class="btn btn-primary" type="button" onclick="window.goToFinal()">كملي ←</button>
+    </section>
+
+    <!-- Final Happy Message -->
+    <section id="screenFinal" class="screen">
+      <div class="glass stack-gap">
+        <h2 class="final-title">ممكن تكتبيلي رساله هابي ماسج🙂♥♥</h2>
+        <textarea id="finalHappyInput" class="msg-input" placeholder="اكتبي رسالتك هنا..."></textarea>
+        <div id="finalHappyStatus" class="status-msg"></div>
+        <button id="btnSendFinalHappy" class="btn btn-green" type="button" onclick="window.sendFinalHappy()">ابعتي الرسالة 💌</button>
+        <button id="btnCopyFinal" class="btn btn-ghost" type="button" style="display:none;" onclick="window.copyLastMessage()">نسخ الرسالة</button>
+        <button id="btnReplay" class="btn btn-ghost" type="button" onclick="window.goToScreen('screenStart')">عيدي من الأول ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal before Rectangle 3 -->
+  <div id="midModal" class="modal-backdrop" onclick="window.handleModalBackdrop(event)">
+    <div class="modal-card">
+      <h3>حابه تكتبيلي هابي ماسج قبل مكمل دلوقتي ولا لا</h3>
+      <div class="modal-actions">
+        <button id="btnModalYes" class="btn btn-primary" type="button" onclick="window.modalYes()">اه</button>
+        <button id="btnModalSkip" class="btn btn-ghost" type="button" onclick="window.modalSkip()">تخطي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="window.handleLbBackdrop(event)">
+    <div class="lb-top">
+      <span id="lbCounter">1 / 20</span>
+      <button id="lbClose" class="lb-close" type="button" aria-label="إغلاق" onclick="window.closeLightbox()">×</button>
+    </div>
+    <div id="lbStage" class="lb-stage">
+      <img id="lbImg" src="" alt="ذكرى" />
+    </div>
+    <div class="lb-controls">
+      <button id="lbPrev" class="btn btn-ghost" type="button" onclick="window.stepLightbox(-1)">السابقة</button>
+      <button id="lbNext" class="btn btn-ghost" type="button" onclick="window.stepLightbox(1)">التالية</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var BOT_TOKEN = "9140767179:AAFwrFX7h9hgwDngiSmIlUSRxvzw31UvTSA";
+      var PHOTO_COUNT = 20;
+      var INTRO_MESSAGE = "ازيك يا سلمي عدينا بسنه صعبه بجد سوا بس عافرنا وكملنا ونجحنا اننا نطلع السنه دي واحنا سوا وده انجاز";
+
+      var cachedChatId = "";
+      var pendingQueue = [];
+      var resolvingChatId = false;
+      var audioUnlocked = false;
+      var videoPlaying = false;
+      var introStarted = false;
+      var typeTimer = null;
+      var envelopeOpened = false;
+      var currentLbIndex = 0;
+      var lastFinalMessage = "";
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function getEgyptTime() {
+        try {
+          return new Date().toLocaleString("ar-EG", { timeZone: "Africa/Cairo" });
+        } catch (e) {
+          try { return new Date().toLocaleString(); } catch (e2) { return ""; }
+        }
+      }
+
+      function readSavedChatId() {
+        try {
+          return window.localStorage.getItem("adam_tg_chat_id") || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function saveChatId(id) {
+        cachedChatId = String(id);
+        try {
+          window.localStorage.setItem("adam_tg_chat_id", cachedChatId);
+        } catch (e) {}
+      }
+
+      cachedChatId = readSavedChatId();
+
+      /* ===== Telegram Sender (Happy Messages Only — Zero Tracking) ===== */
+      function flushQueue(okAll) {
+        var items = pendingQueue.slice(0);
+        pendingQueue = [];
+        for (var i = 0; i < items.length; i++) {
+          if (cachedChatId && okAll !== false) {
+            postTelegramMessage(cachedChatId, items[i].text, items[i].cb, false);
+          } else if (typeof items[i].cb === "function") {
+            items[i].cb(false);
+          }
+        }
+      }
+
+      function resolveChatId() {
+        if (resolvingChatId) return;
+        resolvingChatId = true;
+        try {
+          var xhr = new XMLHttpRequest();
+          xhr.open("GET", "https://api.telegram.org/bot" + BOT_TOKEN + "/getUpdates", true);
+          xhr.timeout = 6000;
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            resolvingChatId = false;
+            if (xhr.status === 200) {
+              try {
+                var data = JSON.parse(xhr.responseText);
+                var results = (data && data.ok && data.result) ? data.result : [];
+                var foundPrivate = "";
+                var foundAny = "";
+                for (var i = 0; i < results.length; i++) {
+                  var u = results[i];
+                  var msg = u.message || u.edited_message || u.my_chat_member || null;
+                  if (msg && msg.chat && msg.chat.id !== undefined) {
+                    if (!foundAny) foundAny = String(msg.chat.id);
+                    if (msg.chat.type === "private" && !foundPrivate) {
+                      foundPrivate = String(msg.chat.id);
+                      break;
+                    }
+                  }
+                }
+                var chosen = foundPrivate || foundAny;
+                if (chosen) {
+                  saveChatId(chosen);
+                  flushQueue(true);
+                  return;
+                }
+              } catch (e) {}
+            }
+            flushQueue(false);
+          };
+          xhr.onerror = function () {
+            resolvingChatId = false;
+            flushQueue(false);
+          };
+          xhr.ontimeout = function () {
+            resolvingChatId = false;
+            flushQueue(false);
+          };
+          xhr.send();
+        } catch (e) {
+          resolvingChatId = false;
+          flushQueue(false);
+        }
+      }
+
+      function postTelegramMessage(chatId, text, cb, isRetry) {
+        try {
+          var xhr = new XMLHttpRequest();
+          xhr.open("POST", "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", true);
+          xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+          xhr.timeout = 6000;
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status === 200) {
+              try {
+                var data = JSON.parse(xhr.responseText);
+                if (data && data.ok) {
+                  if (typeof cb === "function") cb(true);
+                  return;
+                }
+              } catch (e) {}
+            }
+            if ((xhr.status === 400 || xhr.status === 403) && !isRetry) {
+              saveChatId("");
+              pendingQueue.push({ text: text, cb: cb });
+              resolveChatId();
+              return;
+            }
+            if (typeof cb === "function") cb(false);
+          };
+          xhr.onerror = function () {
+            if (typeof cb === "function") cb(false);
+          };
+          xhr.ontimeout = function () {
+            if (typeof cb === "function") cb(false);
+          };
+          var body = "chat_id=" + encodeURIComponent(chatId) + "&text=" + encodeURIComponent(text);
+          xhr.send(body);
+        } catch (e) {
+          if (typeof cb === "function") cb(false);
+        }
+      }
+
+      function sendToTelegram(text, cb) {
+        try {
+          if (cachedChatId) {
+            postTelegramMessage(cachedChatId, text, cb, false);
+          } else {
+            pendingQueue.push({ text: text, cb: cb });
+            resolveChatId();
+          }
+        } catch (e) {
+          if (typeof cb === "function") cb(false);
+        }
+      }
+
+      /* ===== Safe Background Song ===== */
+      var bgSong = byId("bgSong");
+      var memVideo = byId("memVideo");
+
+      function unlockAndPlaySong() {
+        try {
+          if (!bgSong || videoPlaying) return;
+          audioUnlocked = true;
+          try { bgSong.volume = 0.7; } catch (e) {}
+          var p = bgSong.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function attachFirstTouch() {
+        var events = ["pointerdown", "touchstart", "click"];
+        function onFirst() {
+          unlockAndPlaySong();
+          for (var i = 0; i < events.length; i++) {
+            try { document.removeEventListener(events[i], onFirst, false); } catch (e) {}
+          }
+        }
+        for (var j = 0; j < events.length; j++) {
+          try { document.addEventListener(events[j], onFirst, false); } catch (e) {}
+        }
+      }
+      attachFirstTouch();
+
+      if (memVideo) {
+        try {
+          memVideo.addEventListener("play", function () {
+            videoPlaying = true;
+            try { if (bgSong) bgSong.pause(); } catch (e) {}
+          });
+          memVideo.addEventListener("pause", function () {
+            videoPlaying = false;
+            if (audioUnlocked) unlockAndPlaySong();
+          });
+          memVideo.addEventListener("ended", function () {
+            videoPlaying = false;
+            if (audioUnlocked) unlockAndPlaySong();
+          });
+          memVideo.addEventListener("error", function () {
+            memVideo.style.display = "none";
+            var fb = byId("videoFallback");
+            if (fb) fb.style.display = "block";
+          });
+        } catch (e) {}
+      }
+
+      /* ===== Screen Navigation ===== */
+      window.goToScreen = function (id) {
+        try {
+          var screens = document.getElementsByClassName("screen");
+          for (var i = 0; i < screens.length; i++) {
+            var s = screens[i];
+            if (s.id === id) {
+              if (s.classList) { s.classList.add("active"); }
+              else { s.style.display = "flex"; }
+            } else {
+              if (s.classList) { s.classList.remove("active"); }
+              else { s.style.display = "none"; }
+            }
+          }
+        } catch (e) {}
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (e) {
+          try { window.scrollTo(0, 0); } catch (e2) {}
+        }
+      };
+
+      /* ===== Confetti Effect ===== */
+      var confettiCanvas = byId("confettiCanvas");
+      var ctx = null;
+      var confettiPieces = [];
+      var confettiAnimId = null;
+
+      try {
+        if (confettiCanvas && confettiCanvas.getContext) {
+          ctx = confettiCanvas.getContext("2d");
+        }
+      } catch (e) {}
+
+      function resizeCanvas() {
+        try {
+          if (!confettiCanvas) return;
+          confettiCanvas.width = window.innerWidth || 360;
+          confettiCanvas.height = window.innerHeight || 640;
+        } catch (e) {}
+      }
+      try { window.addEventListener("resize", resizeCanvas); } catch (e) {}
+      resizeCanvas();
+
+      function animateConfetti() {
+        if (!ctx || !confettiCanvas) return;
+        try {
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          var next = [];
+          for (var i = 0; i < confettiPieces.length; i++) {
+            var p = confettiPieces[i];
+            if (p.y < confettiCanvas.height + 30) {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vrot;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+              next.push(p);
+            }
+          }
+          confettiPieces = next;
+          if (confettiPieces.length > 0) {
+            var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+            confettiAnimId = raf(animateConfetti);
+          } else {
+            confettiAnimId = null;
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        } catch (e) {
+          confettiAnimId = null;
+        }
+      }
+
+      function launchConfetti() {
+        if (!ctx || !confettiCanvas) return;
+        try {
+          var colors = ["#ec4899", "#8b5cf6", "#fde68a", "#10b981", "#f43f5e", "#38bdf8"];
+          for (var i = 0; i < 100; i++) {
+            confettiPieces.push({
+              x: Math.random() * confettiCanvas.width,
+              y: -20 - Math.random() * 140,
+              w: 7 + Math.random() * 7,
+              h: 4 + Math.random() * 5,
+              vx: (Math.random() - 0.5) * 4,
+              vy: 2.5 + Math.random() * 4.5,
+              rot: Math.random() * Math.PI,
+              vrot: (Math.random() - 0.5) * 0.2,
+              color: colors[Math.floor(Math.random() * colors.length)]
+            });
+          }
+          if (!confettiAnimId) animateConfetti();
+        } catch (e) {}
+      }
+
+      /* ===== Typewriter Intro ===== */
+      function showHubReveal() {
+        var hubReveal = byId("hubReveal");
+        if (hubReveal && hubReveal.classList) {
+          hubReveal.classList.add("visible");
+        }
+      }
+
+      function runIntroTypewriter() {
+        var box = byId("typewriterText");
+        if (!box) {
+          showHubReveal();
+          return;
+        }
+        if (introStarted) {
+          showHubReveal();
+          return;
+        }
+        introStarted = true;
+        box.innerHTML = "";
+        var textSpan = document.createElement("span");
+        var cursor = document.createElement("span");
+        cursor.className = "cursor-blink";
+        box.appendChild(textSpan);
+        box.appendChild(cursor);
+
+        var idx = 0;
+        typeTimer = setInterval(function () {
+          if (idx < INTRO_MESSAGE.length) {
+            idx++;
+            textSpan.textContent = INTRO_MESSAGE.slice(0, idx);
+          } else {
+            clearInterval(typeTimer);
+            typeTimer = null;
+            try { cursor.parentNode.removeChild(cursor); } catch (e) {}
+            showHubReveal();
+          }
+        }, 32);
+
+        /* Safety timer guaranteeing cards & rectangles always appear */
+        setTimeout(function () {
+          if (typeTimer) {
+            clearInterval(typeTimer);
+            typeTimer = null;
+            textSpan.textContent = INTRO_MESSAGE;
+            try { cursor.parentNode.removeChild(cursor); } catch (e) {}
+          }
+          showHubReveal();
+        }, 4200);
+      }
+
+      /* ===== Start Button ===== */
+      window.startApp = function () {
+        window.goToScreen("screenHub");
+        runIntroTypewriter();
+        unlockAndPlaySong();
+      };
+
+      /* ===== Modal before Rectangle 3 ===== */
+      window.openMidModal = function () {
+        var m = byId("midModal");
+        if (m && m.classList) m.classList.add("open");
+      };
+      window.closeMidModal = function () {
+        var m = byId("midModal");
+        if (m && m.classList) m.classList.remove("open");
+      };
+      window.handleModalBackdrop = function (e) {
+        if (e && e.target && e.target.id === "midModal") {
+          window.closeMidModal();
+        }
+      };
+      window.modalSkip = function () {
+        window.closeMidModal();
+        window.goToScreen("screenRect3");
+      };
+      window.modalYes = function () {
+        window.closeMidModal();
+        window.goToScreen("screenMidHappy");
+      };
+
+      /* ===== Local Backup ===== */
+      function saveLocalBackup(label, msg) {
+        try {
+          var raw = window.localStorage.getItem("salma_happy_msgs") || "[]";
+          var list = JSON.parse(raw);
+          list.push({ label: label, msg: msg, time: getEgyptTime() });
+          window.localStorage.setItem("salma_happy_msgs", JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      /* ===== Mid Happy Message ===== */
+      window.sendMidHappy = function () {
+        var input = byId("midHappyInput");
+        var status = byId("midHappyStatus");
+        var btn = byId("btnSendMidHappy");
+        var msg = input ? String(input.value || "").replace(/^\s+|\s+$/g, "") : "";
+
+        if (!msg) {
+          if (status) {
+            status.className = "status-msg warn show";
+            status.textContent = "اكتبي أي حاجة الأول أو دوسي تخطي 🙂";
+          }
+          return;
+        }
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "جاري الإرسال...";
+        }
+        saveLocalBackup("قبل المستطيل التالت", msg);
+
+        var finished = false;
+        function done(ok) {
+          if (finished) return;
+          finished = true;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "ابعتي وكملي ←";
+          }
+          if (ok) {
+            if (status) {
+              status.className = "status-msg ok show";
+              status.textContent = "وصلتني رسالتك يا سوسو ♥♥";
+            }
+            launchConfetti();
+            setTimeout(function () { window.goToScreen("screenRect3"); }, 950);
+          } else {
+            if (status) {
+              status.className = "status-msg warn show";
+              status.textContent = "اتحفظت على الجهاز — وكملي دلوقتي ♥";
+            }
+            setTimeout(function () { window.goToScreen("screenRect3"); }, 1000);
+          }
+        }
+
+        setTimeout(function () { done(false); }, 6500);
+        sendToTelegram(
+          "💌 هابي ماسج (قبل المستطيل التالت):\n\n" +
+          msg +
+          "\n\nالوقت: " + getEgyptTime(),
+          done
+        );
+      };
+
+      /* ===== Envelope Opening ===== */
+      window.openEnvelope = function () {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        unlockAndPlaySong();
+
+        var envBtn = byId("envelopeBtn");
+        var letter = byId("parchmentLetter");
+        var hint = byId("envHint");
+        var toMem = byId("btnToMemories");
+
+        if (envBtn && envBtn.classList) envBtn.classList.add("opened");
+        if (hint) hint.style.display = "none";
+
+        setTimeout(function () {
+          if (envBtn && envBtn.classList) envBtn.classList.add("collapsed");
+          if (letter && letter.classList) letter.classList.add("show");
+          if (toMem) toMem.style.display = "inline-flex";
+          launchConfetti();
+        }, 750);
+      };
+
+      var envEl = byId("envelopeBtn");
+      if (envEl) {
+        try {
+          envEl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              if (e.preventDefault) e.preventDefault();
+              window.openEnvelope();
+            }
+          });
+        } catch (e) {}
+      }
+
+      /* ===== Build 20-Photo Gallery + Lightbox ===== */
+      var photosGrid = byId("photosGrid");
+      var availablePhotos = [];
+
+      function bindPhotoTile(tile, img, ph, indexZero) {
+        img.addEventListener("error", function () {
+          img.style.display = "none";
+          ph.style.display = "flex";
+          tile.setAttribute("data-missing", "1");
+        });
+        tile.addEventListener("click", function () {
+          if (tile.getAttribute("data-missing") === "1") return;
+          window.openLightbox(indexZero);
+        });
+      }
+
+      if (photosGrid) {
+        for (var i = 1; i <= PHOTO_COUNT; i++) {
+          var src = "photo" + i + ".jpg";
+          availablePhotos.push({ index: i, src: src });
+
+          var tile = document.createElement("div");
+          tile.className = "photo-tile";
+
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = "ذكرى " + i;
+          img.setAttribute("loading", "lazy");
+
+          var ph = document.createElement("div");
+          ph.className = "photo-placeholder";
+          ph.innerHTML = "<span>📷</span><div>photo" + i + ".jpg</div>";
+
+          var badge = document.createElement("div");
+          badge.className = "photo-badge";
+          badge.textContent = String(i);
+
+          tile.appendChild(img);
+          tile.appendChild(ph);
+          tile.appendChild(badge);
+          bindPhotoTile(tile, img, ph, i - 1);
+          photosGrid.appendChild(tile);
+        }
+      }
+
+      function updateLightbox() {
+        var item = availablePhotos[currentLbIndex];
+        var lbImg = byId("lbImg");
+        var lbCounter = byId("lbCounter");
+        if (item && lbImg) lbImg.src = item.src;
+        if (item && lbCounter) lbCounter.textContent = item.index + " / " + PHOTO_COUNT;
+      }
+
+      window.openLightbox = function (idx) {
+        currentLbIndex = idx;
+        updateLightbox();
+        var lb = byId("lightbox");
+        if (lb && lb.classList) lb.classList.add("open");
+      };
+      window.closeLightbox = function () {
+        var lb = byId("lightbox");
+        if (lb && lb.classList) lb.classList.remove("open");
+      };
+      window.stepLightbox = function (dir) {
+        currentLbIndex = (currentLbIndex + dir + PHOTO_COUNT) % PHOTO_COUNT;
+        updateLightbox();
+      };
+      window.handleLbBackdrop = function (e) {
+        if (e && e.target && (e.target.id === "lightbox" || e.target.id === "lbStage")) {
+          window.closeLightbox();
+        }
+      };
+
+      var lbStage = byId("lbStage");
+      var touchStartX = 0;
+      if (lbStage) {
+        try {
+          lbStage.addEventListener("touchstart", function (e) {
+            if (e.changedTouches && e.changedTouches[0]) {
+              touchStartX = e.changedTouches[0].screenX;
+            }
+          }, false);
+          lbStage.addEventListener("touchend", function (e) {
+            if (e.changedTouches && e.changedTouches[0]) {
+              var diff = e.changedTouches[0].screenX - touchStartX;
+              if (Math.abs(diff) > 45) {
+                window.stepLightbox(diff > 0 ? -1 : 1);
+              }
+            }
+          }, false);
+        } catch (e) {}
+      }
+
+      try {
+        document.addEventListener("keydown", function (e) {
+          var lb = byId("lightbox");
+          if (!lb || !lb.classList || !lb.classList.contains("open")) return;
+          if (e.key === "Escape") window.closeLightbox();
+          if (e.key === "ArrowLeft") window.stepLightbox(1);
+          if (e.key === "ArrowRight") window.stepLightbox(-1);
+        });
+      } catch (e) {}
+
+      /* ===== Memories -> Final ===== */
+      window.goToFinal = function () {
+        try { if (memVideo) memVideo.pause(); } catch (e) {}
+        window.goToScreen("screenFinal");
+      };
+
+      /* ===== Final Happy Message ===== */
+      window.sendFinalHappy = function () {
+        var input = byId("finalHappyInput");
+        var status = byId("finalHappyStatus");
+        var btn = byId("btnSendFinalHappy");
+        var copyBtn = byId("btnCopyFinal");
+        var msg = input ? String(input.value || "").replace(/^\s+|\s+$/g, "") : "";
+
+        if (!msg) {
+          if (status) {
+            status.className = "status-msg warn show";
+            status.textContent = "اكتبي رسالة الأول 🙂♥";
+          }
+          return;
+        }
+
+        lastFinalMessage = msg;
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "جاري الإرسال...";
+        }
+        saveLocalBackup("الهابي ماسج الأخيرة", msg);
+
+        var finished = false;
+        function done(ok) {
+          if (finished) return;
+          finished = true;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "ابعتي الرسالة 💌";
+          }
+          if (ok) {
+            if (status) {
+              status.className = "status-msg ok show";
+              status.textContent = "رسالتك وصلتني يا سوسو ♥♥ وكل سنة وإحنا سوا!";
+            }
+            if (copyBtn) copyBtn.style.display = "none";
+            launchConfetti();
+          } else {
+            if (status) {
+              status.className = "status-msg warn show";
+              status.textContent = "مقدرتش أبعتها أونلاين دلوقتي — انسخيها وابعتيهالي عشان متضيعش ♥";
+            }
+            if (copyBtn) copyBtn.style.display = "inline-flex";
+          }
+        }
+
+        setTimeout(function () { done(false); }, 6500);
+        sendToTelegram(
+          "💌 رسالة هابي ماسج جديدة من سلمى:\n\n" +
+          msg +
+          "\n\nالوقت: " + getEgyptTime(),
+          done
+        );
+      };
+
+      window.copyLastMessage = function () {
+        if (!lastFinalMessage) return;
+        var copyBtn = byId("btnCopyFinal");
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastFinalMessage).then(function () {
+              if (copyBtn) copyBtn.textContent = "تم النسخ ✓";
+            }, function () {});
+            return;
+          }
+        } catch (e) {}
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = lastFinalMessage;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (copyBtn) copyBtn.textContent = "تم النسخ ✓";
+        } catch (e) {}
+      };
+    })();
+  </script>
+</body>
+</html>
+```
